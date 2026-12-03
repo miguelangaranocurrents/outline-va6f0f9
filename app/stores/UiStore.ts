@@ -410,6 +410,9 @@ class UiStore {
       this.secondaryRightSidebar = panel;
     } else {
       this.rightSidebar = panel;
+      // Persist immediately so that a later write of other settings doesn't
+      // restore a stale panel (e.g. comments) after a reload.
+      this.persist();
     }
   };
 
